@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Razones - Valentine Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Great+Vibes&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #ffdce5;
+            --red-text: #b30000;
+            --red-accent: #ff2a2a;
+            --paper-width: 420px;
+        }
+
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .container {
+            background-color: var(--bg-color);
+            width: 100%;
+            max-width: var(--paper-width);
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            border: 1px solid #ffb3c6;
+            position: relative;
+            color: var(--red-text);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER (Igual que la anterior) --- */
+        .top-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--red-text);
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+        }
+
+        .date-bar {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--red-text);
+            border-bottom: 1px solid var(--red-text);
+            padding: 5px 0;
+            font-size: 9px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* --- TÍTULO DE LA PÁGINA --- */
+        .page-title-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .big-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .subtitle-serif {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+        }
+
+        .script-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 50px;
+            display: block;
+            margin-top: 0px;
+            transform: rotate(-2deg);
+        }
+
+        /* --- GRID DE RAZONES (3x3) --- */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; /* 3 columnas iguales */
+            border: 1px solid var(--red-text);
+            margin-bottom: 30px;
+        }
+
+        .grid-cell {
+            border: 1px solid var(--red-text);
+            min-height: 100px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Para quitar bordes dobles */
+        .grid-cell { margin: -0.5px; }
+
+        .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: bold;
+            position: absolute;
+            top: 5px;
+            left: 8px;
+        }
+
+        .cell-text {
+            font-size: 9px;
+            line-height: 1.3;
+            margin-top: 15px; /* Espacio para el número */
+        }
+
+        .heart-icon {
+            font-size: 40px;
+            color: var(--red-accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- SECCIÓN SEÑALES --- */
+        .signals-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .signals-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .signals-title span {
+            display: block;
+            font-size: 10px;
+            font-weight: normal;
+            font-family: 'Courier Prime', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .signals-subtitle {
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        .red-boxes-container {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+        }
+
+        .red-box {
+            background-color: var(--red-accent);
+            color: white;
+            flex: 1;
+            padding: 15px 5px;
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        /* --- FOOTER NAV --- */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto; /* Empuja al final */
+            padding-top: 20px;
+        }
+
+        .btn {
+            background-color: rgba(255,255,255,0.3);
+            border: 1px solid var(--red-text);
+            padding: 8px 15px;
+            color: var(--red-text);
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 var(--red-text);
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-meta">
+            <span>Edición Especial</span>
+            <span>Kr_Edition</span>
+            <span>Febrero 2026</span>
+        </div>
+
+        <div class="date-bar">
+            <span>1 DE FEBRERO DEL 2026</span>
+            <span>ME GUSTAS MUCHO</span>
+            <span>JUNTOS POR SIEMPRE</span>
+        </div>
+
+        <div class="page-title-section">
+            <div class="big-title">05 Razones</div>
+            <div class="subtitle-serif">por las que eres</div>
+            <span class="script-title">Mi elección Perfecta</span>
+        </div>
+
+        <div class="reasons-grid">
+            <div class="grid-cell">
+                <span class="number">1</span>
+                <p class="cell-text">Tienes la sonrisa más linda del universo.</p>
+            </div>
+            <div class="grid-cell">
+                <div class="heart-icon">♥</div>
+            </div>
+            <div class="grid-cell">
+                <span class="number">3</span>
+                <p class="cell-text">Contigo, cualquier día se siente especial.</p>
+            </div>
+
+            <div class="grid-cell">
+                <div class="heart-icon">♥</div>
+            </div>
+            <div class="grid-cell">
+                <span class="number">2</span>
+                <p class="cell-text">Haces que mi corazón lata más rápido cada vez que te pienso.</p>
+            </div>
+            <div class="grid-cell">
+                <div class="heart-icon">♥</div>
+            </div>
+
+            <div class="grid-cell">
+                <span class="number">4</span>
+                <p class="cell-text">Eres mi persona favorita para compartir momentos.</p>
+            </div>
+            <div class="grid-cell">
+                <div class="heart-icon">♥</div>
+            </div>
+            <div class="grid-cell">
+                <span class="number">5</span>
+                <p class="cell-text">No imagino a nadie más a mi lado en este San Valentín.</p>
+            </div>
+        </div>
+
+        <div class="signals-section">
+            <div class="signals-title">
+                <span>SEÑALES DE QUE</span>
+                Debes decir "Sí"
+            </div>
+            <div class="signals-subtitle">Estudios recientes han demostrado que:</div>
+
+            <div class="red-boxes-container">
+                <div class="red-box">
+                    Si estas leyendo esto, significa que el destino nos ha unido.
+                </div>
+                <div class="red-box">
+                    Si has sonreido al menos una vez, es una señal obvia.
+                </div>
+                <div class="red-box">
+                    Si te gusta el romance, somos un match perfecto.
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="index.html" class="btn">PAG. ANTERIOR</a>
+            
+            <a href="pregunta.html" class="btn">PAG. SIGUIENTE</a>
+        </div>
+    </div>
+
+</body>
+</html>

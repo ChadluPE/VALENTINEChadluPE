@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Great+Vibes&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #ffdce5;
+            --red-text: #b30000; /* Rojo oscuro para textos */
+            --red-accent: #e62e2e; /* Rojo brillante para tickets */
+            --paper-width: 420px; /* Ancho tipo móvil */
+        }
+
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .container {
+            background-color: var(--bg-color);
+            width: 100%;
+            max-width: var(--paper-width);
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            border: 1px solid #ffb3c6;
+            position: relative;
+            color: var(--red-text);
+            box-shadow: 0 0 20px rgb(255, 255, 255);
+        }
+
+        /* HEADER SUPERIOR */
+        .top-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--red-text);
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+        }
+
+        .brand-title {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 42px;
+            text-align: center;
+            margin: 5px 0;
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+
+        .date-bar {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--red-text);
+            border-bottom: 1px solid var(--red-text);
+            padding: 5px 0;
+            font-size: 9px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* TÍTULO PRINCIPAL */
+        .hero-section {
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .hero-text {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--red-text);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .script-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 70px;
+            display: block;
+            margin-top: -5px;
+            transform: rotate(-5deg);
+        }
+
+        .distribution {
+            text-align: center;
+            font-size: 10px;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .recipient-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* CONTENIDO GRID (TEXTO E IMAGEN) */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 140px;
+            gap: 15px;
+            border-top: 1px solid var(--red-text);
+            padding-top: 15px;
+        }
+
+        .article-col h3 {
+            font-size: 12px;
+            font-style: italic;
+            margin: 0 0 10px 0;
+            font-weight: normal;
+        }
+
+        .typewriter-text {
+            font-size: 11px;
+            line-height: 1.4;
+            text-align: justify;
+            min-height: 150px; /* Evita saltos mientras escribe */
+        }
+
+        .image-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .polaroid {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border: 1px solid var(--red-text);
+            background-color: #fff;
+            padding: 3px;
+        }
+
+        .mini-box {
+            background-color: #3e4a38; /* Verde oscuro similar imagen */
+            color: white;
+            padding: 10px;
+            font-size: 10px;
+            text-align: center;
+            border: 1px solid #fff;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* CUPONES */
+        .coupons-section {
+            margin-top: 30px;
+            border-top: 1px dashed var(--red-text);
+            padding-top: 20px;
+            position: relative;
+        }
+        
+        /* Icono de tijeras */
+        .scissors {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            background: var(--bg-color);
+            padding-right: 5px;
+        }
+
+        .coupons-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .ticket {
+            background-color: var(--red-accent);
+            color: white;
+            flex: 1;
+            padding: 10px;
+            position: relative;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            /* Efecto "mordida" de ticket usando radial-gradient */
+            mask-image: radial-gradient(circle at left, transparent 6px, black 6px), 
+                        radial-gradient(circle at right, transparent 6px, black 6px);
+            mask-position: 0 0, 100% 0;
+            mask-size: 51% 100%;
+            mask-repeat: no-repeat;
+            -webkit-mask-image: radial-gradient(circle at 0px 50%, transparent 6px, black 7px), 
+                                radial-gradient(circle at 100% 50%, transparent 6px, black 7px);
+            -webkit-mask-size: 51% 100%;
+            -webkit-mask-position: 0 0, 100% 0;
+            -webkit-mask-repeat: no-repeat;
+        }
+
+        .ticket-content {
+            border: 1px dashed rgba(255,255,255,0.5);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .ticket-label {
+            font-size: 8px;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+        .ticket-value {
+            font-family: 'Great Vibes', cursive;
+            font-size: 18px;
+        }
+
+        /* BOTONES NAVEGACIÓN */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: rgba(255,255,255,0.3);
+            border: 1px solid var(--red-text);
+            padding: 8px 15px;
+            color: var(--red-text);
+            font-family: 'Courier Prime', monospace;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 2px 2px 0 var(--red-text);
+            text-decoration: none;
+        }
+        
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        /* Cursor blinking */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--red-text);
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-meta">
+            <span>Edición Especial</span>
+            <span>Kr_Edition</span>
+            <span>Febrero 2026</span>
+        </div>
+
+        <h1 class="brand-title">Valentine Edition</h1>
+
+        <div class="date-bar">
+            <span>1 DE FEBRERO DEL 2026</span>
+            <span>ME GUSTAS MUCHO</span>
+            <span>JUNTOS POR SIEMPRE</span>
+        </div>
+
+        <div class="hero-section">
+            <div class="hero-text">
+                (WILL) YOU BE MY <br>
+                <span class="script-text">Valentine?</span>
+            </div>
+            <div class="distribution">
+                Distribución:<br>
+                Exclusiva para la persona más especial
+            </div>
+            <div class="recipient-name">Cinthia</div>
+        </div>
+
+        <div class="content-grid">
+            <div class="article-col">
+                <h3>Diario de amor. - San Valentine</h3>
+                <div id="typewriter" class="typewriter-text"></div>
+            </div>
+            <div class="image-col">
+                <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=200&auto=format&fit=crop" class="polaroid" alt="Couple holding hands">
+                
+                <div class="mini-box">
+                    ¿Aceptas la misión de ser mi San Valentín?
+                </div>
+            </div>
+        </div>
+
+        <div class="coupons-section">
+            <div class="scissors">✂</div>
+            <div class="coupons-container">
+                <div class="ticket">
+                    <div class="ticket-content">
+                        <div class="ticket-label">CUPÓN PARA:</div>
+                        <div class="ticket-value">Una cita sorpresa</div>
+                    </div>
+                </div>
+                <div class="ticket">
+                    <div class="ticket-content">
+                        <div class="ticket-label">CUPÓN PARA:</div>
+                        <div class="ticket-value">Una ida al cine</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="Index.html" class="btn">PAG. ANTERIOR</a>
+            <a href="razones.html" class="btn">PAG. SIGUIENTE</a>
+        </div>
+    </div>
+
+    <script>
+        // El texto que quieres que aparezca
+        const textToType = "Después de que el mundo hiciera su magia y los caminos se cruzaran, quedó claro algo: quiero vivir este 14 de febrero contigo. Mi corazón —la única fuente confiable en estos temas— lo tiene claro desde hace tiempo. Quiero un San Valentín a tu lado, lleno de amor, risas sinceras y momentos que se queden grabados.";
+        
+        const typeWriterElement = document.getElementById('typewriter');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < textToType.length) {
+                typeWriterElement.innerHTML += textToType.charAt(index);
+                index++;
+                // Velocidad de escritura aleatoria para que parezca más humano
+                setTimeout(typeWriter, Math.random() * 50 + 30);
+            } else {
+                // Eliminar cursor al finalizar (opcional)
+                // typeWriterElement.style.borderRight = "none";
+            }
+        }
+
+        // Iniciar la animación cuando cargue la página
+        window.onload = typeWriter;
+    </script>
+</body>
+</html>

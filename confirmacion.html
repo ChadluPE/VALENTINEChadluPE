@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Confirmado!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Courier+Prime:wght@400;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-red: #ff4d4d; /* Rojo vibrante del fondo */
+            --white: #ffffff;
+            --gold: #d4af37;   /* Color dorado para el relicario */
+            --text-red: #c0392b;
+        }
+
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .container {
+            background-color: var(--bg-red);
+            width: 100%;
+            max-width: 420px;
+            min-height: 100vh;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            /* Textura sutil de papel rojo */
+            background-image: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* TÍTULO SUPERIOR */
+        .title-confirm {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* CORAZÓN CENTRAL (Estilo Doily/Encaje con CSS) */
+        .heart-wrapper {
+            position: relative;
+            width: 240px;
+            height: 220px;
+            margin-bottom: 50px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* La forma del corazón hecha con SVG para que se vea perfecto */
+        .heart-shape {
+            fill: #fffbf0; /* Blanco crema */
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.2));
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Texto dentro del corazón */
+        .heart-text {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-5deg);
+            font-family: 'Kaushan Script', cursive;
+            font-size: 32px;
+            color: var(--text-red);
+            width: 80%;
+            line-height: 1.2;
+        }
+
+        /* Borde de encaje simulado con SVG stroke */
+        .lace-border {
+            stroke: #fffbf0;
+            stroke-width: 5;
+            stroke-dasharray: 0 10;
+            stroke-linecap: round;
+            fill: none;
+        }
+
+        /* RELICARIO DORADO */
+        .locket-container {
+            position: absolute;
+            bottom: -10px;
+            right: 10px;
+            display: flex;
+            transform: rotate(-10deg);
+        }
+
+        .locket-heart {
+            width: 45px;
+            height: 40px;
+            background: linear-gradient(135deg, #fceabb 0%,#f8b500 50%,#fceabb 100%);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #b8860b;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+            
+            /* Forma de corazón con clip-path */
+            clip-path: path("M22.5,40 C22.5,40 45,26 45,15 C45,5 35,-3 22.5,5 C10,-3 0,5 0,15 C0,26 22.5,40 22.5,40 Z");
+        }
+
+        /* El interior blanco del relicario */
+        .locket-inner {
+            width: 70%;
+            height: 70%;
+            background-color: white;
+            clip-path: path("M15.75,28 C15.75,28 31.5,18.2 31.5,10.5 C31.5,3.5 24.5,-2.1 15.75,3.5 C7,-2.1 0,3.5 0,10.5 C0,18.2 15.75,28 15.75,28 Z");
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            color: var(--text-red);
+            font-size: 18px;
+            margin-top: 2px;
+        }
+
+        /* TEXTO INFERIOR */
+        .bottom-message {
+            color: var(--white);
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 90%;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+        
+        .divider {
+            width: 50px;
+            height: 2px;
+            background-color: rgba(255,255,255,0.5);
+            margin: 20px auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="title-confirm">
+            Confirmado<br>oficialmente:
+        </div>
+
+        <div class="heart-wrapper">
+            <svg viewBox="0 0 100 90" class="heart-shape">
+                <path d="M50,85 C50,85 95,55 95,30 C95,10 75,-5 50,15 C25,-5 5,10 5,30 C5,55 50,85 50,85 Z" />
+                </svg>
+            
+            <div class="heart-text">
+                Eres mi San Valentín.
+            </div>
+
+            <div class="locket-container">
+                <div class="locket-heart">
+                    <div class="locket-inner">C</div>
+                </div>
+                <div class="locket-heart" style="margin-left: -10px;">
+                    <div class="locket-inner">C</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="bottom-message">
+            Gracias por decir que sí.
+        </div>
+        <div class="bottom-message">
+            Prepárate para un día bonito,<br>
+            sonrisas inevitables y<br>
+            recuerdos que se van a quedar.
+        </div>
+
+    </div>
+
+    <script>
+        // Efecto de confetti simple al cargar
+        function createConfetti() {
+            const colors = ['#fff', '#ffd700', '#ffeb3b'];
+            for(let i=0; i<50; i++) {
+                const confetto = document.createElement('div');
+                confetto.style.width = '5px';
+                confetto.style.height = '10px';
+                confetto.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetto.style.position = 'absolute';
+                confetto.style.left = Math.random() * 100 + '%';
+                confetto.style.top = '-10px';
+                confetto.style.animation = `fall ${Math.random() * 3 + 2}s linear infinite`;
+                document.body.appendChild(confetto);
+            }
+        }
+
+        // Estilos para el confetti
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                to { transform: translateY(100vh) rotate(720deg); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        createConfetti();
+    </script>
+</body>
+</html>

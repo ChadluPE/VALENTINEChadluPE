@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Gran Pregunta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Great+Vibes&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #ffdce5;
+            --red-text: #b30000;      /* Rojo oscuro textos normales */
+            --red-title: #d92525;     /* Rojo brillante para título principal */
+            --dark-burgundy: #590d0d; /* Rojo muy oscuro para "Quieres ser mi" */
+            --paper-width: 420px;
+        }
+
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .container {
+            background-color: var(--bg-color);
+            width: 100%;
+            max-width: var(--paper-width);
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            border: 1px solid #ffb3c6;
+            position: relative;
+            color: var(--red-text);
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            /* Fondo sutil estilo papel/nubes */
+            background-image: radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,220,229,0) 70%);
+        }
+
+        /* HEADER (Idéntico a las otras páginas) */
+        .top-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            text-transform: uppercase;
+            border-bottom: 2px solid var(--red-text);
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+        }
+
+        .date-bar {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--red-text);
+            border-bottom: 1px solid var(--red-text);
+            padding: 5px 0;
+            font-size: 9px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        /* TÍTULO ROJO "La gran pregunta" */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--red-title);
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+            text-shadow: 0px 0px 1px rgba(0,0,0,0.1);
+        }
+
+        /* TEXTO NARRATIVO */
+        .narrative {
+            font-size: 11px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #4a1a1a;
+        }
+        
+        .spacer-small { height: 10px; }
+
+        /* LA PREGUNTA GRANDE */
+        .question-block {
+            margin: 20px 0 40px 0;
+        }
+
+        .q-part-1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--dark-burgundy);
+            display: block;
+            line-height: 0.8;
+            letter-spacing: -1px;
+        }
+
+        .q-part-2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 75px;
+            color: var(--red-title);
+            display: block;
+            margin-top: 0px;
+            margin-left: 10px;
+            transform: rotate(-5deg);
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+            font-weight: normal;
+        }
+
+        /* BOTONES */
+        .choose-label {
+            font-size: 10px;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .btn-valentine {
+            background-color: transparent;
+            border: 2px solid #b91c1c; /* Borde rojo fuerte */
+            border-radius: 50px; /* Bordes completamente redondos */
+            padding: 12px 20px;
+            width: 85%;
+            font-family: 'Montserrat', sans-serif; /* O fuente default bold */
+            font-weight: 800;
+            font-size: 11px;
+            color: #b91c1c;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.1s, background-color 0.2s;
+        }
+
+        .btn-valentine:hover {
+            background-color: rgba(185, 28, 28, 0.1);
+            transform: scale(1.02);
+        }
+
+        .btn-valentine:active {
+            transform: scale(0.98);
+        }
+
+        /* DECORACIÓN CUPIDOS (Esquinas) */
+        .cupid-left, .cupid-right {
+            position: absolute;
+            top: 70px;
+            width: 50px;
+            opacity: 0.8;
+        }
+        .cupid-left { left: 10px; transform: scaleX(-1); } /* Invertido */
+        .cupid-right { right: 10px; }
+
+        /* FOOTER */
+        .footer-credits {
+            margin-top: auto;
+            font-size: 8px;
+            opacity: 0.5;
+            padding-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-meta">
+            <span>Edición Especial</span>
+            <span>Kr_Edition</span>
+            <span>Febrero 2026</span>
+        </div>
+
+        <div class="date-bar">
+            <span>1 DE FEBRERO DEL 2026</span>
+            <span>ME GUSTAS MUCHO</span>
+            <span>JUNTOS POR SIEMPRE</span>
+        </div>
+
+        <h2 class="main-title">La gran pregunta</h2>
+
+        <div class="narrative">
+            Después de analizar los hechos, recopilar<br>
+            datos y comprobar la química innegable entre<br>
+            nosotros...
+        </div>
+
+        <div class="narrative">
+            Así que ahora si...
+        </div>
+
+        <div class="narrative">
+            con el corazón en la mano
+        </div>
+
+        <div class="narrative">
+            y una sonrisa nerviosa:
+        </div>
+
+        <div class="question-block">
+            <span class="q-part-1">Quieres ser mi</span>
+            <span class="q-part-2">San Valentín?</span>
+        </div>
+
+        <div class="choose-label">Elige tu respuesta:</div>
+        <div class="choose-label" style="font-size: 9px; opacity: 0.3; margin-top:-10px;"></div>
+
+        <div class="btn-container">
+            <button class="btn-valentine" onclick="sayYes()">OBVIO, LO ESTABA ESPERANDO</button>
+            <button class="btn-valentine" onclick="sayYes()">SI! POR SUPUESTOOO</button>
+        </div>
+
+        <div class="footer-credits">
+            AIREK_DESIGN
+        </div>
+    </div>
+
+    <script>
+        function sayYes() {
+            // Aquí puedes personalizar el mensaje final para Cinthia
+            alert("¡Sabía que dirías que sí! ❤️ Te amo.");
+            // Si quieres redirigir a una canción o video:
+            window.location.href = "confirmacion.html";
+        }
+    </script>
+</body>
+</html>
